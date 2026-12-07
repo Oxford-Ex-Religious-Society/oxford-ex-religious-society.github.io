@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens: "Editorial Oxonian meets modern community hub"
+   All foreground/background pairings used in the UI meet WCAG AA.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-navy: #002147;
+  --color-navy-700: #0b2f5c;
+  --color-navy-50: #e8edf4;
+  --color-charcoal: #1e293b;
+  --color-slate-body: #334155;
+  --color-muted: #55606f;
+  --color-parchment: #faf9f6;
+  --color-stone: #f3efea;
+  --color-stone-dark: #e7e0d6;
+  --color-line: #ddd5c9;
+  --color-ochre: #b45309;
+  --color-amber: #d97706;
+  --color-amber-50: #fdf6ec;
+  --color-sage: #3f6212;
+  --color-sage-50: #f1f5e9;
+
+  --radius-card: 0.875rem;
+}
+
+@theme inline {
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-parchment text-charcoal font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif text-navy;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #fde7c7;
+    color: #002147;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Anchor targets clear the sticky header */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Base button shape, declared as a utility so component classes can @apply it. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-ochre;
+  }
+
+  .btn-primary {
+    @apply btn bg-navy text-white hover:bg-navy-700;
+  }
+  .btn-secondary {
+    @apply btn border border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy-50;
+  }
+  .btn-ghost {
+    @apply btn px-3 text-navy hover:bg-stone;
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white;
+  }
+
+  .link {
+    @apply font-medium text-navy underline decoration-ochre/50 decoration-1 underline-offset-[3px] hover:decoration-ochre hover:decoration-2;
+  }
+
+  /* Long-form text (About page) */
+  .prose-doc {
+    @apply text-[0.975rem] leading-7 text-slate-body;
+  }
+  .prose-doc h3 {
+    @apply mt-8 mb-2 font-sans text-sm font-semibold uppercase tracking-wider text-navy;
+  }
+  .prose-doc p + p {
+    @apply mt-3;
+  }
+
+  .field-label {
+    @apply block text-sm font-semibold text-charcoal;
+  }
+  .field-input {
+    @apply mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.95rem] text-charcoal shadow-sm placeholder:text-muted/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/15;
+  }
+  .field-hint {
+    @apply mt-1.5 text-sm text-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm font-medium text-red-800;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Print styles: the Term Card prints cleanly.
+   ------------------------------------------------------------------ */
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  header[role="banner"],
+  footer[role="contentinfo"],
+  .skip-link {
+    display: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .card,
+  section,
+  article {
+    box-shadow: none !important;
+    break-inside: avoid-page;
+  }
+
+  .print-break-before {
+    break-before: page;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #000 !important;
+    break-after: avoid;
+  }
+}
