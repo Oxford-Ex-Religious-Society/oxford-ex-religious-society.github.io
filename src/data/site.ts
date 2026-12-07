@@ -12,7 +12,7 @@ export const site = {
   description:
     "The Oxford Ex-Religious Society offers a confidential, non-judgmental community for University of Oxford students who have left or are questioning a religious background, alongside religious students and allies interested in good-faith dialogue.",
   /** Public URL once hosting is confirmed (used for calendar UIDs and metadata). */
-  url: "https://oxford-ex-religious-society.example",
+  url: "https://oxford-ex-religious-society.github.io",
   contactEmail: "crystel.gerges@regents.ox.ac.uk",
   currentTerm: "Hilary Term 2027",
   currentTermShort: "Hilary",
