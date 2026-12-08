@@ -7,7 +7,7 @@
  * Set `name: null` to show a "Vacant" card.
  */
 
-export type CommitteeRole = "President" | "Secretary" | "Treasurer" | "Senior Member";
+export type CommitteeRole = "President" | "Secretary & Welfare Officer" | "Senior Member";
 
 export interface CommitteeMember {
   role: CommitteeRole;
@@ -33,7 +33,7 @@ export const committee: CommitteeMember[] = [
     ],
   },
   {
-    role: "Secretary",
+    role: "Secretary & Welfare Officer",
     name: "Crystel Gerges",
     affiliation: "Regent's Park College",
     email: "crystel.gerges@regents.ox.ac.uk",
@@ -42,6 +42,7 @@ export const committee: CommitteeMember[] = [
       "Maintains membership records and the mailing list",
       "Convenes the AGM and circulates notices and minutes",
       "Point of contact for formal complaints (Stage 2) and general enquiries",
+      "First point of contact for member welfare and support",
     ],
   },
   {
