@@ -45,18 +45,6 @@ export const committee: CommitteeMember[] = [
     ],
   },
   {
-    role: "Treasurer",
-    name: "Isaac Wu",
-    affiliation: "St Peter's College",
-    email: "ho.wu@spc.ox.ac.uk",
-    kind: "office-holder",
-    responsibilities: [
-      "Keeps the society's accounts and prepares annual financial statements",
-      "Manages budgets for speakers, room bookings and socials",
-      "Ensures any transaction over £1,000 has a formal Committee resolution",
-    ],
-  },
-  {
     role: "Senior Member",
     name: "Dr Louise Nelstrop",
     affiliation: "Faculty of Theology and Religion",

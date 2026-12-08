@@ -101,7 +101,7 @@ export default function AboutPage() {
       {/* Committee + documents */}
       <section aria-labelledby="committee" className="container-page py-20">
         <SectionHeading id="committee" eyebrow="Committee" title="Our committee" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
           {officers.map((m) => (
             <MemberCard key={m.role} member={m} />
           ))}
