@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CheckCircle2, CircleDashed, FileText, Mail, UserPlus } from "lucide-react";
+import { CircleDashed, FileText, Mail } from "lucide-react";
 import { PageHeader, SectionHeading } from "@/components/ui";
-import { aimAndPurpose, constitutionalObjects, eligibility } from "@/data/about";
+import { aimAndPurpose, constitutionalObjects } from "@/data/about";
 import { committee, type CommitteeMember } from "@/data/committee";
-import { documentById, documentHref, documents } from "@/data/documents";
+import { documentHref, documents } from "@/data/documents";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Aims, membership, committee and governing documents (Constitution, Code of Conduct and Complaints Procedure) of the Oxford Ex-Religious Society.",
+    "Aims, committee and governing documents (Constitution, Code of Conduct and Complaints Procedure) of the Oxford Ex-Religious Society.",
 };
 
 function initials(name: string) {
@@ -28,7 +28,7 @@ function MemberCard({ member }: { member: CommitteeMember }) {
       <span
         aria-hidden
         className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-serif text-lg ${
-          member.name ? "bg-navy text-white" : "border border-dashed border-muted/50 text-muted"
+          member.name ? "bg-brand text-white" : "border border-dashed border-muted/50 text-muted"
         }`}
       >
         {member.name ? initials(member.name) : <CircleDashed className="h-6 w-6" />}
@@ -83,49 +83,13 @@ export default function AboutPage() {
           ))}
           <ul className="mt-6 space-y-4">
             {aimAndPurpose.programme.map((item) => (
-              <li key={item.title} className="rounded-[var(--radius-card)] border border-line bg-white p-5">
+              <li key={item.title} className="rounded-[var(--radius-card)] border border-line bg-surface p-5">
                 <strong className="block font-serif text-lg font-semibold text-navy">{item.title}</strong>
                 <span className="mt-1 block">{item.body}</span>
               </li>
             ))}
           </ul>
           <p className="mt-6">{aimAndPurpose.closing}</p>
-        </div>
-      </section>
-
-      {/* Eligibility */}
-      <section aria-labelledby="membership" className="border-y border-line bg-stone/60">
-        <div className="container-page py-20">
-          <SectionHeading id="membership" eyebrow="Membership" title="Who can join?">
-            Membership follows the University&apos;s Standard Constitution of a Non-Sports Club. Everyone who joins agrees
-            to abide by our{" "}
-            <a href={documentHref(documentById("code-of-conduct"))} className="link">
-              Code of Conduct
-            </a>
-            .
-          </SectionHeading>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {[eligibility.automatic, eligibility.discretionary].map((group, i) => (
-              <div key={group.title} className="card p-7">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 className="text-xl">{group.title}</h3>
-                  <span className="text-xs font-medium text-muted">{group.clause}</span>
-                </div>
-                <ul className="mt-5 space-y-3">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex gap-3 text-[0.95rem] leading-6 text-slate-body">
-                      {i === 0 ? (
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-sage" aria-hidden />
-                      ) : (
-                        <UserPlus className="mt-0.5 h-5 w-5 shrink-0 text-ochre" aria-hidden />
-                      )}
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
           <div className="mt-8">
             <Link href="/join/" className="btn-primary">
               Register your interest

@@ -55,7 +55,7 @@ export function TermCard() {
             type="button"
             aria-pressed={filter === f.value}
             onClick={() => setFilter(f.value)}
-            className="rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-slate-body transition-colors hover:border-navy/40 hover:text-navy aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-white"
+            className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-slate-body transition-colors hover:border-navy/40 hover:text-navy aria-pressed:border-navy aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white"
           >
             {f.label}
           </button>

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { joinNavItem, navigation, site } from "@/data/site";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 function normalise(path: string) {
   return path === "/" ? "/" : path.replace(/\/?$/, "/");
@@ -39,6 +40,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
+        <div className="flex items-center gap-2">
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {navigation.map((item) => (
             <Link
@@ -59,6 +61,8 @@ export function SiteHeader() {
           </Link>
         </nav>
 
+        <ThemeToggle />
+
         <button
           type="button"
           className="btn-ghost lg:hidden"
@@ -69,6 +73,7 @@ export function SiteHeader() {
           {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
         </button>
+        </div>
       </div>
 
       <nav

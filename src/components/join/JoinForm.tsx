@@ -341,7 +341,7 @@ function CheckboxGrid({
             key={o}
             htmlFor={id}
             className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 text-sm transition-colors ${
-              checked ? "border-navy bg-navy-50 text-navy" : "border-line bg-white text-charcoal hover:border-navy/40"
+              checked ? "border-navy bg-navy-50 text-navy" : "border-line bg-surface text-charcoal hover:border-navy/40"
             }`}
           >
             <input
@@ -351,7 +351,7 @@ function CheckboxGrid({
               value={o}
               checked={checked}
               onChange={() => onToggle(o)}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#002147]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
             />
             {o}
           </label>

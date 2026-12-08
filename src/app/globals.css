@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode is switched by a `dark` class on <html> (set by the header toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ------------------------------------------------------------------
    Design tokens: "Editorial Oxonian meets modern community hub"
    All foreground/background pairings used in the UI meet WCAG AA.
@@ -20,8 +23,43 @@
   --color-amber-50: #fdf6ec;
   --color-sage: #3f6212;
   --color-sage-50: #f1f5e9;
+  /* Surfaces: cards and inputs; brand fills (buttons, avatars); deep fills (footer, banners). */
+  --color-surface: #ffffff;
+  --color-brand: #002147;
+  --color-brand-700: #0b2f5c;
+  --color-brand-deep: #002147;
 
   --radius-card: 0.875rem;
+}
+
+/* Dark palette. Screen only, so printing always uses the light palette. */
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --color-navy: #dbe6f5;
+    --color-navy-700: #c4d4ea;
+    --color-navy-50: #1b2c45;
+    --color-charcoal: #e6e9ef;
+    --color-slate-body: #c5cdd8;
+    --color-muted: #9aa5b4;
+    --color-parchment: #0d131d;
+    --color-stone: #172030;
+    --color-stone-dark: #222d3f;
+    --color-line: #2c384c;
+    --color-ochre: #f2a65a;
+    --color-amber: #f5a524;
+    --color-amber-50: #2a1d0e;
+    --color-sage: #a8c970;
+    --color-sage-50: #16220f;
+    --color-surface: #141c29;
+    --color-brand: #2a4f86;
+    --color-brand-700: #335c99;
+    --color-brand-deep: #08101c;
+    --color-red-50: #2b1515;
+    --color-red-700: #f87171;
+    --color-red-800: #fca5a5;
+    --color-red-900: #fecaca;
+  }
 }
 
 @theme inline {
@@ -96,17 +134,17 @@
   }
 
   .btn-primary {
-    @apply btn bg-navy text-white hover:bg-navy-700;
+    @apply btn bg-brand text-white hover:bg-brand-700;
   }
   .btn-secondary {
-    @apply btn border border-navy/25 bg-white text-navy hover:border-navy hover:bg-navy-50;
+    @apply btn border border-navy/25 bg-surface text-navy hover:border-navy hover:bg-navy-50;
   }
   .btn-ghost {
     @apply btn px-3 text-navy hover:bg-stone;
   }
 
   .card {
-    @apply rounded-[var(--radius-card)] border border-line bg-white;
+    @apply rounded-[var(--radius-card)] border border-line bg-surface;
   }
 
   .link {
@@ -128,7 +166,7 @@
     @apply block text-sm font-semibold text-charcoal;
   }
   .field-input {
-    @apply mt-1.5 block w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[0.95rem] text-charcoal shadow-sm placeholder:text-muted/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/15;
+    @apply mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[0.95rem] text-charcoal shadow-sm placeholder:text-muted/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 aria-[invalid=true]:border-red-700 aria-[invalid=true]:ring-red-700/15;
   }
   .field-hint {
     @apply mt-1.5 text-sm text-muted;

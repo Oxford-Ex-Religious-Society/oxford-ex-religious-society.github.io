@@ -16,7 +16,7 @@ export default function HomePage() {
       <section aria-labelledby="hero-title" className="relative overflow-hidden border-b border-line">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,#f3efea_0%,transparent_60%),radial-gradient(40rem_20rem_at_0%_110%,#fdf6ec_0%,transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,var(--color-stone)_0%,transparent_60%),radial-gradient(40rem_20rem_at_0%_110%,var(--color-amber-50)_0%,transparent_60%)]"
         />
         <div className="container-page relative grid gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
@@ -122,7 +122,7 @@ export default function HomePage() {
                 Full term card
               </Link>
             </div>
-            <ol className="mt-6 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+            <ol className="mt-6 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
               {preview.map((event) => (
                 <li key={event.id} className="flex gap-5 p-5">
                   <div className="w-20 shrink-0 text-sm">
@@ -145,7 +145,7 @@ export default function HomePage() {
 
       {/* Governance banner */}
       <section aria-labelledby="governance-banner" className="container-page py-20 sm:py-24">
-        <div className="relative overflow-hidden rounded-[1.25rem] bg-navy px-7 py-12 text-white sm:px-12">
+        <div className="relative overflow-hidden rounded-[1.25rem] bg-brand-deep px-7 dark:ring-1 dark:ring-white/10 py-12 text-white sm:px-12">
           <div aria-hidden className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
           <div aria-hidden className="absolute -right-10 -top-10 h-72 w-72 rounded-full border border-white/10" />
           <div className="relative grid gap-10 lg:grid-cols-12 lg:items-center">

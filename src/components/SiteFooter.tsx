@@ -8,7 +8,7 @@ export function SiteFooter() {
   const officers = committee.filter((m) => m.kind === "office-holder" && m.name && m.email);
 
   return (
-    <footer role="contentinfo" className="mt-24 bg-navy text-white/85">
+    <footer role="contentinfo" className="mt-24 bg-brand-deep text-white/85 dark:border-t dark:border-white/10">
       <div className="container-page grid gap-12 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <div className="flex items-center gap-3">

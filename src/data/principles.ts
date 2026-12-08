@@ -25,6 +25,6 @@ export const principles: Principle[] = [
     title: "Inclusive Community",
     body: "Welcoming ex-religious, questioning and religious students, as well as allies, across all Oxford colleges and halls.",
     icon: Users,
-    href: "/about/#membership",
+    href: "/join/",
   },
 ];
